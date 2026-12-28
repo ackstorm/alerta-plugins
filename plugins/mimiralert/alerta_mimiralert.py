@@ -90,6 +90,8 @@ class MimirAlert(PluginBase):
             alert.resource += '/job={}'.format(tags['job_name'])    
         elif tags.get('group'):
             alert.resource += '/{}'.format(tags['group'])
+        elif tags.get('pod'):
+            alert.resource += '/pod={}'.format(tags['pod'])
         elif tags.get('container') and not tags.get('container').startswith("kube-rbac-proxy"):
             alert.resource += '/container={}'.format(tags['container'])
 
